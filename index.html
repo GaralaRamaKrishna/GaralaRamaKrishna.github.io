@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garala Ramakrishna — QA Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --white: #ffffff;
+    --bg: #f5f5f7;
+    --surface: #ffffff;
+    --border: #d2d2d7;
+    --text: #1d1d1f;
+    --muted: #6e6e73;
+    --accent: #0066cc;
+    --accent-light: #e8f0fb;
+    --red: #ff3b30;
+    --red-light: #fff1f0;
+    --green: #34c759;
+    --green-light: #f0fdf4;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 48px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: -0.3px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 400;
+    transition: color 0.2s;
+    letter-spacing: -0.1px;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  .nav-cta {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    text-decoration: none;
+    padding: 7px 16px;
+    border: 1px solid var(--accent);
+    border-radius: 20px;
+    transition: all 0.2s;
+  }
+
+  .nav-cta:hover {
+    background: var(--accent);
+    color: white;
+  }
+
+  /* HERO */
+  #hero {
+    padding: 100px 48px 80px;
+    max-width: 980px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    background: var(--accent-light);
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 32px;
+    letter-spacing: -0.1px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+  }
+
+  h1 {
+    font-size: clamp(48px, 7vw, 80px);
+    font-weight: 700;
+    letter-spacing: -2px;
+    line-height: 1.05;
+    margin-bottom: 24px;
+    color: var(--text);
+  }
+
+  h1 span { color: var(--accent); }
+
+  .hero-sub {
+    font-size: 21px;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto 20px;
+    letter-spacing: -0.3px;
+    line-height: 1.5;
+  }
+
+  /* Critical bug callout */
+  .bug-callout {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--red-light);
+    border: 1px solid rgba(255,59,48,0.2);
+    border-radius: 12px;
+    padding: 14px 20px;
+    margin: 32px auto;
+    text-align: left;
+    max-width: 560px;
+  }
+
+  .bug-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .bug-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--red);
+    letter-spacing: -0.2px;
+  }
+
+  .bug-text span {
+    display: block;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 40px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 24px;
+    border-radius: 24px;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s;
+    letter-spacing: -0.2px;
+  }
+
+  .btn-blue {
+    background: var(--accent);
+    color: white;
+  }
+
+  .btn-blue:hover { background: #0055b3; }
+
+  .btn-gray {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-gray:hover { background: #e5e5ea; }
+
+  /* Stats */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    margin: 80px 0 0;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+  }
+
+  .stat-item {
+    background: var(--white);
+    padding: 32px 24px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 6px;
+    letter-spacing: -0.1px;
+    font-weight: 400;
+  }
+
+  /* Divider */
+  .section-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 0;
+  }
+
+  /* Section */
+  .section {
+    padding: 80px 48px;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+
+  .section-eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+    margin-bottom: 48px;
+    color: var(--text);
+  }
+
+  /* Skills grid */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+  }
+
+  .skill-card {
+    background: var(--white);
+    padding: 32px 28px;
+    transition: background 0.2s;
+  }
+
+  .skill-card:hover { background: var(--bg); }
+
+  .skill-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+
+  .skill-name {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  .skill-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    font-weight: 400;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 3px 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    color: var(--muted);
+    letter-spacing: -0.1px;
+  }
+
+  /* Projects */
+  .projects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+  }
+
+  .project-row {
+    background: var(--white);
+    padding: 36px 40px;
+    display: grid;
+    grid-template-columns: 1fr 2fr auto;
+    gap: 40px;
+    align-items: start;
+    transition: background 0.2s;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .project-row:hover { background: var(--bg); }
+
+  .project-meta {}
+
+  .project-date {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 8px;
+    font-weight: 400;
+  }
+
+  .project-name {
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.4px;
+    color: var(--text);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .project-platform {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .project-content {}
+
+  .project-desc {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 16px;
+    font-weight: 400;
+  }
+
+  .project-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .project-bullets li {
+    font-size: 14px;
+    color: var(--muted);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    line-height: 1.5;
+  }
+
+  .project-bullets li::before {
+    content: '—';
+    color: var(--border);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .project-link-arrow {
+    font-size: 20px;
+    color: var(--accent);
+    align-self: center;
+  }
+
+  /* Critical badge */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .badge-red { background: var(--red-light); color: var(--red); }
+  .badge-blue { background: var(--accent-light); color: var(--accent); }
+  .badge-green { background: var(--green-light); color: #166534; }
+  .badge-gray { background: var(--bg); color: var(--muted); border: 1px solid var(--border); }
+
+  /* Critical highlight */
+  .critical-highlight {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--red-light);
+    border: 1px solid rgba(255,59,48,0.15);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+
+  .critical-highlight p {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--red);
+    letter-spacing: -0.2px;
+  }
+
+  /* Terminal */
+  #terminal-section {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 80px 48px;
+  }
+
+  .terminal-wrap {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .terminal {
+    background: #1c1c1e;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  }
+
+  .terminal-bar {
+    background: #2c2c2e;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dot-r { background: #ff5f57; }
+  .dot-y { background: #febc2e; }
+  .dot-g { background: #28c840; }
+
+  .t-filename {
+    font-family: 'SF Mono', 'Monaco', monospace;
+    font-size: 12px;
+    color: #8e8e93;
+    margin-left: 8px;
+  }
+
+  .terminal-body {
+    padding: 24px;
+    font-family: 'SF Mono', 'Monaco', 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  .t-prompt { color: #30d158; }
+  .t-cmd { color: #ebebf5; }
+  .t-pass { color: #30d158; }
+  .t-fail { color: #ff453a; }
+  .t-info { color: #64d2ff; }
+  .t-dim { color: #636366; }
+  .t-cursor {
+    display: inline-block;
+    width: 8px; height: 14px;
+    background: #30d158;
+    vertical-align: middle;
+    animation: blink 1s infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  /* Contact */
+  #contact {
+    padding: 100px 48px;
+    max-width: 980px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .contact-title {
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 700;
+    letter-spacing: -2px;
+    line-height: 1.05;
+    margin-bottom: 20px;
+  }
+
+  .contact-sub {
+    font-size: 19px;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 480px;
+    margin: 0 auto 48px;
+    line-height: 1.5;
+    letter-spacing: -0.3px;
+  }
+
+  .contact-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .contact-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 20px;
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .contact-card:hover {
+    background: var(--white);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .contact-card-icon { font-size: 24px; margin-bottom: 8px; }
+  .contact-card-label { font-size: 13px; font-weight: 500; }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 20px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p {
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: -0.1px;
+  }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    #hero, .section, #terminal-section, #contact { padding-left: 20px; padding-right: 20px; }
+    h1 { letter-spacing: -1.5px; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .skills-grid { grid-template-columns: 1fr; }
+    .project-row { grid-template-columns: 1fr; gap: 16px; }
+    .project-link-arrow { display: none; }
+    .contact-cards { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 8px; text-align: center; }
+  }
+
+  @media (max-width: 600px) {
+    .skills-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">Garala Ramakrishna</span>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:ramakrishna13808@gmail.com" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-eyebrow">Available for Remote QA Internships</div>
+
+  <h1>Quality Assurance<br><span>Engineer.</span></h1>
+
+  <p class="hero-sub">
+    Final-year B.Tech CSE student. Real testing experience on real platforms. 19+ bugs reported. 17 automated tests passing.
+  </p>
+
+  <div class="bug-callout">
+    <div class="bug-icon">🚨</div>
+    <div class="bug-text">
+      Critical Bug Found — HighScores.ai
+      <span>Premium subscription purchased for $0.00 — direct payment bypass causing revenue loss</span>
+    </div>
+  </div>
+
+  <div class="hero-ctas">
+    <a href="https://github.com/GaralaRamaKrishna" target="_blank" class="btn btn-blue">View GitHub →</a>
+    <a href="https://linkedin.com/in/ramakrishna-garala-aa02a8262" target="_blank" class="btn btn-gray">LinkedIn</a>
+    <a href="mailto:ramakrishna13808@gmail.com" class="btn btn-gray">Email Me</a>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-item">
+      <div class="stat-num">19+</div>
+      <div class="stat-label">Bugs Reported</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">17</div>
+      <div class="stat-label">PyTest Tests Passing</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">16</div>
+      <div class="stat-label">Selenium Scripts</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">5</div>
+      <div class="stat-label">SQL Scripts</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- SKILLS -->
+<div class="section" id="skills">
+  <div class="section-eyebrow">Capabilities</div>
+  <h2 class="section-title">Skills</h2>
+
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">🔍</div>
+      <div class="skill-name">Manual Testing</div>
+      <div class="skill-desc">Functional, regression, smoke, sanity, negative, exploratory testing on real platforms.</div>
+      <div class="skill-tags">
+        <span class="tag">STLC</span>
+        <span class="tag">SDLC</span>
+        <span class="tag">Jira</span>
+        <span class="tag">BVA</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">⚙️</div>
+      <div class="skill-name">Test Automation</div>
+      <div class="skill-desc">16 Selenium scripts in Python. POM, XPath, Explicit Wait, alerts, screenshots on failure.</div>
+      <div class="skill-tags">
+        <span class="tag">Selenium 4</span>
+        <span class="tag">Python</span>
+        <span class="tag">POM</span>
+        <span class="tag">XPath</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">🧪</div>
+      <div class="skill-name">PyTest Framework</div>
+      <div class="skill-desc">17 tests passing. Fixtures, data driven testing, HTML reports, GitHub Actions CI/CD.</div>
+      <div class="skill-tags">
+        <span class="tag">PyTest</span>
+        <span class="tag">Fixtures</span>
+        <span class="tag">parametrize</span>
+        <span class="tag">CI/CD</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-name">API Testing</div>
+      <div class="skill-desc">REST API testing with Postman. GET/POST, status code validation, pm.test() assertions.</div>
+      <div class="skill-tags">
+        <span class="tag">Postman</span>
+        <span class="tag">REST API</span>
+        <span class="tag">JSON</span>
+        <span class="tag">pm.test()</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">🗄️</div>
+      <div class="skill-name">SQL for QA</div>
+      <div class="skill-desc">Database validation scripts — NULL checks, duplicate detection, JOIN across tables, PyTest integration.</div>
+      <div class="skill-tags">
+        <span class="tag">SQLite</span>
+        <span class="tag">CRUD</span>
+        <span class="tag">JOIN</span>
+        <span class="tag">GROUP BY</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">🛠️</div>
+      <div class="skill-name">Tools</div>
+      <div class="skill-desc">Full QA toolchain from bug logging to version control and automated reporting.</div>
+      <div class="skill-tags">
+        <span class="tag">Jira</span>
+        <span class="tag">Git/GitHub</span>
+        <span class="tag">DevTools</span>
+        <span class="tag">PyCharm</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- PROJECTS -->
+<div class="section" id="projects">
+  <div class="section-eyebrow">Work</div>
+  <h2 class="section-title">Projects</h2>
+
+  <div class="projects-list">
+
+    <!-- HighScores -->
+    <a href="https://github.com/GaralaRamaKrishna/QA-Portfolio" target="_blank" class="project-row">
+      <div class="project-meta">
+        <div class="project-date">Jan 2026</div>
+        <div class="badge badge-red">⚠ Critical</div>
+        <div class="project-name">Manual QA — HighScores.ai</div>
+        <div class="project-platform">next.practiz.xyz</div>
+      </div>
+      <div class="project-content">
+        <div class="critical-highlight">
+          <p>Premium subscription purchased for $0.00 — direct payment bypass causing revenue loss to business</p>
+        </div>
+        <ul class="project-bullets">
+          <li>10 bugs logged in Jira with severity, priority, steps to reproduce, expected vs actual</li>
+          <li>HTML rendering failure in cart, 3 broken page routes (404)</li>
+          <li>DOB accepting future years — age validation missing</li>
+          <li>Test plan covering functional, regression, smoke, and negative scenarios</li>
+        </ul>
+      </div>
+      <div class="project-link-arrow">↗</div>
+    </a>
+
+    <!-- Selenium -->
+    <a href="https://github.com/GaralaRamaKrishna/selenium-qa-practice" target="_blank" class="project-row">
+      <div class="project-meta">
+        <div class="project-date">Mar 2026</div>
+        <div class="badge badge-blue">Automation</div>
+        <div class="project-name">Selenium + PyTest Suite</div>
+        <div class="project-platform">Python 3.13, Selenium 4</div>
+      </div>
+      <div class="project-content">
+        <ul class="project-bullets">
+          <li>16 automation scripts — browser control, login forms, XPath (5 methods), POM, alert handling</li>
+          <li>17 PyTest tests passing — session-scoped fixtures, parametrize, class-based suite</li>
+          <li>HTML test reports via pytest-html, CI/CD via GitHub Actions</li>
+          <li>Page Object Model separating page classes from test logic</li>
+        </ul>
+      </div>
+      <div class="project-link-arrow">↗</div>
+    </a>
+
+    <!-- SQL -->
+    <a href="https://github.com/GaralaRamaKrishna/selenium-qa-practice" target="_blank" class="project-row">
+      <div class="project-meta">
+        <div class="project-date">Apr 2026</div>
+        <div class="badge badge-green">Database QA</div>
+        <div class="project-name">SQL DB Validation</div>
+        <div class="project-platform">Python, SQLite3, PyTest</div>
+      </div>
+      <div class="project-content">
+        <ul class="project-bullets">
+          <li>7 automated checks — NULL fields, duplicate emails, underage users, $0.00 orders</li>
+          <li>JOIN across two tables to detect plan mismatch bugs</li>
+          <li>Full CRUD operations, 8 bugs found automatically</li>
+          <li>SQL connected directly into PyTest test suite</li>
+        </ul>
+      </div>
+      <div class="project-link-arrow">↗</div>
+    </a>
+
+    <!-- API -->
+    <a href="https://github.com/GaralaRamaKrishna/QA-Portfolio" target="_blank" class="project-row">
+      <div class="project-meta">
+        <div class="project-date">Feb 2026</div>
+        <div class="badge badge-gray">API Testing</div>
+        <div class="project-name">REST API — JSONPlaceholder</div>
+        <div class="project-platform">Postman</div>
+      </div>
+      <div class="project-content">
+        <ul class="project-bullets">
+          <li>5/5 test cases passed — 100% pass rate</li>
+          <li>GET and POST endpoint validation — 200 OK, 404 Not Found, 201 Created</li>
+          <li>pm.test() JavaScript assertions for automated status code verification</li>
+        </ul>
+      </div>
+      <div class="project-link-arrow">↗</div>
+    </a>
+
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- TERMINAL -->
+<section id="terminal-section">
+  <div class="terminal-wrap">
+    <div class="section-eyebrow" style="text-align:center;margin-bottom:12px">Live Output</div>
+    <h2 class="section-title" style="text-align:center;font-size:36px;margin-bottom:32px">SQL QA Report</h2>
+
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="dot dot-r"></div>
+        <div class="dot dot-y"></div>
+        <div class="dot dot-g"></div>
+        <span class="t-filename">sql_day5_portfolio.py</span>
+      </div>
+      <div class="terminal-body">
+        <div><span class="t-prompt">$ </span><span class="t-cmd">python sql_day5_portfolio.py</span></div>
+        <div class="t-pass">✅ Tables created · Test data inserted</div>
+        <div>&nbsp;</div>
+        <div class="t-info">  QA DATABASE VALIDATION REPORT</div>
+        <div class="t-info">  Tester: Garala Ramakrishna</div>
+        <div class="t-dim">  ─────────────────────────────</div>
+        <div class="t-dim">[CHECK 1] Users: 10 · Orders: 8</div>
+        <div class="t-fail">[CHECK 2] ❌ 2 users with NULL fields</div>
+        <div class="t-fail">[CHECK 3] ❌ 1 underage user — Ravi, 17</div>
+        <div class="t-fail">[CHECK 4] ❌ Duplicate email detected</div>
+        <div class="t-fail">[CHECK 5] ❌ CRITICAL — 2 orders at $0.00</div>
+        <div class="t-fail">[CHECK 6] ❌ Test account found</div>
+        <div class="t-fail">[CHECK 7] ❌ Plan mismatch detected</div>
+        <div class="t-dim">  ─────────────────────────────</div>
+        <div class="t-fail">  Total bugs: 8 · Status: NEEDS ATTENTION</div>
+        <div>&nbsp;</div>
+        <div class="t-pass">UPDATE: Ravi age fixed → ('Ravi', 18)</div>
+        <div class="t-pass">DELETE: Admin removed → 0 remaining</div>
+        <div class="t-pass">✅ Week 6 SQL — Complete</div>
+        <div>&nbsp;</div>
+        <div><span class="t-prompt">$ </span><span class="t-cursor"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-eyebrow">Get in touch</div>
+  <h2 class="contact-title">Open to<br>QA Roles</h2>
+  <p class="contact-sub">Remote QA internships and entry-level testing positions. Based in Hyderabad. Available immediately.</p>
+
+  <div class="contact-cards">
+    <a href="mailto:ramakrishna13808@gmail.com" class="contact-card">
+      <div class="contact-card-icon">✉️</div>
+      <div class="contact-card-label">Email</div>
+    </a>
+    <a href="https://github.com/GaralaRamaKrishna" target="_blank" class="contact-card">
+      <div class="contact-card-icon">💻</div>
+      <div class="contact-card-label">GitHub</div>
+    </a>
+    <a href="https://linkedin.com/in/ramakrishna-garala-aa02a8262" target="_blank" class="contact-card">
+      <div class="contact-card-icon">🔗</div>
+      <div class="contact-card-label">LinkedIn</div>
+    </a>
+  </div>
+
+  <p style="font-size:13px;color:var(--muted);margin-top:48px;letter-spacing:-0.1px">
+    Hyderabad, India · B.Tech CSE 2026 · KPRIET
+  </p>
+</section>
+
+<footer>
+  <p>© 2026 Garala Ramakrishna</p>
+  <p>QA Engineer Portfolio</p>
+</footer>
+
+</body>
+</html>
